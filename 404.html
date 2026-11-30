@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>404 — Page Not Found // AMBER-OS</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/404-3d.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Interactive 3D 404 experience"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
+
+  <!-- Permanently Accessible Escape & Audio Bar -->
+  <header class="utility-bar" aria-label="404 navigation and controls">
+    <nav class="utility-actions" aria-label="Escape routes">
+      <a id="escape-home-link" class="hud-btn hud-btn--primary" href="/">[ HOME ]</a>
+      <button id="skip-intro-btn" class="hud-btn" type="button">[ SKIP INTRO ]</button>
+      <button id="skip-game-btn" class="hud-btn" type="button" hidden>[ SKIP GAME ]</button>
+      <button id="reboot-inline-btn" class="hud-btn" type="button" hidden>[ REBOOT SYSTEM ]</button>
+      <button id="retry-inline-btn" class="hud-btn hud-btn--primary" type="button" hidden>[ RETRY ]</button>
+      <button id="sound-toggle-btn" class="hud-btn" type="button" aria-pressed="true">[ SOUND: ON ]</button>
+    </nav>
+  </header>
+
+  <!-- Temporary Center 404 Splash on Arrival -->
+  <div id="intro-404-splash" class="intro-404-splash" role="status" aria-live="polite">
+    <div class="intro-404-splash__code">404</div>
+    <div class="intro-404-splash__msg">PAGE NOT FOUND</div>
+  </div>
+
+  <!-- Intro Status Caption (hidden visually) -->
+  <div id="intro-caption" class="intro-caption" aria-live="polite" hidden></div>
+
+  <!-- Hidden Discovery Toast -->
+  <div id="secret-toast" class="secret-toast" role="status" aria-live="polite" hidden>
+    <span class="secret-toast__tag">SECRET DISK_84.IMG RECOVERED</span>
+    <p>"TRACK 00 SURVIVED. THE ARCHIVE REMEMBERS EVERYONE WHO GOT LOST HERE."</p>
+  </div>
+
+  <!-- Minimal Game HUD -->
+  <div id="battle-hud" class="battle-hud" hidden>
+    <div class="hud-top">
+      <div class="health-panel">
+        <div class="health-label health-label--player">
+          <span>PLAYER HEALTH</span>
+          <span id="player-hp-text">100%</span>
+        </div>
+        <div class="health-track">
+          <div id="player-hp-bar" class="health-fill health-fill--player"></div>
+        </div>
+      </div>
+
+      <div class="health-panel health-panel--boss">
+        <div class="health-label health-label--boss">
+          <span id="boss-hp-text">100%</span>
+          <span>NULL.exe</span>
+        </div>
+        <div class="health-track">
+          <div id="boss-hp-bar" class="health-fill health-fill--boss"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="attack-prompt" class="attack-prompt">
+        CLICK ANYWHERE OR PRESS <strong>SPACE</strong> TO ATTACK
+      </div>
+      <div class="controls-hint">
+        <strong>WASD / ARROWS</strong> Move &middot;
+        <strong>SPACE / CLICK</strong> Attack &middot;
+        <strong>SHIFT</strong> Dodge &middot;
+        <strong>ESC</strong> Pause
+      </div>
+
+      <div class="touch-controls">
+        <div id="joystick-base" class="joystick-base" aria-label="Movement joystick">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="touch-actions">
+          <button id="touch-dodge" class="touch-btn touch-btn--dodge" type="button">DODGE</button>
+          <button id="touch-attack" class="touch-btn" type="button">PULSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-screen" class="screen-overlay" hidden>
+    <div class="terminal-modal">
+      <span class="modal-kicker">EXECUTION PAUSED</span>
+      <h2>SYSTEM SUSPENDED</h2>
+      <p>Resume clearing the corrupted entity or jump straight to a working page.</p>
+      <div class="modal-actions">
+        <button id="resume-btn" class="hud-btn hud-btn--primary" type="button">[ RESUME ]</button>
+        <a class="hud-btn" href="/">[ HOME ]</a>
+        <a class="hud-btn" href="/archive">[ /archive ]</a>
+        <a class="hud-btn" href="/about">[ /about ]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Overlay -->
+  <div id="victory-screen" class="screen-overlay" hidden>
+    <div class="terminal-modal terminal-modal--victory">
+      <span class="modal-kicker">SECTOR STABILIZED // 404 CLEARED</span>
+      <h2>CORRUPTION CLEARED.<br>SYSTEM RESTORED.</h2>
+      <p>NULL.exe has been purged from memory. Choose a working destination below.</p>
+      <div class="modal-actions">
+        <button id="reboot-btn" class="hud-btn" type="button">[ REBOOT SYSTEM ]</button>
+        <a class="hud-btn hud-btn--primary" href="/">[ RETURN TO HOME ]</a>
+        <a class="hud-btn" href="/archive">[ /archive ]</a>
+        <a class="hud-btn" href="/about">[ /about ]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameover-screen" class="screen-overlay" hidden>
+    <div class="terminal-modal terminal-modal--gameover">
+      <span class="modal-kicker">CRITICAL INTERRUPT // SIGNAL LOST</span>
+      <h2>SYSTEM FAILURE.<br>PLAYER DISCONNECTED.</h2>
+      <p>The corrupted sector overwhelmed your signal. Retry or exit safely.</p>
+      <div class="modal-actions">
+        <button id="retry-btn" class="hud-btn hud-btn--primary" type="button">[ RETRY ]</button>
+        <a class="hud-btn" href="/">[ SKIP TO HOME ]</a>
+        <a class="hud-btn" href="/archive">[ /archive ]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL Unavailable / Reduced Motion / Skip Game Safe Screen -->
+  <div id="fallback-screen" class="screen-overlay" hidden>
+    <div class="terminal-modal">
+      <span class="modal-kicker">ERROR CODE: 404 // SAFE NAVIGATION</span>
+      <h1>PAGE NOT FOUND</h1>
+      <p id="fallback-reason">
+        The requested page <strong id="fallback-path">/unknown</strong> could not be found. Choose any working directory below:
+      </p>
+      <div class="modal-actions">
+        <a class="hud-btn hud-btn--primary" href="/">[ RETURN TO HOME ]</a>
+        <button id="fallback-back-btn" class="hud-btn" type="button">[ GO BACK ]</button>
+        <a class="hud-btn" href="/archive">[ /archive ]</a>
+        <a class="hud-btn" href="/about">[ /about ]</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

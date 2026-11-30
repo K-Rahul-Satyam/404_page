@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMBER-OS // Disk Catalogue</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=VT323&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="/">
+        <span class="site-dot" aria-hidden="true"></span>
+        <span>AMBER-OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/archive">Archive</a>
+        <a href="/about">About</a>
+      </nav>
+      <form id="disk-search-form" class="site-search" role="search">
+        <span aria-hidden="true">&gt;</span>
+        <input id="disk-search-input" type="search" placeholder="Search disk, sector..." aria-label="Search disks">
+      </form>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <span class="kicker">BROWSE COLLECTION</span>
+    <div class="catalogue-head">
+      <h1>Complete Disk Catalogue</h1>
+      <span id="catalogue-count" class="catalogue-count">Showing 4 of 4 disks</span>
+    </div>
+
+    <div class="filter-pills" role="group" aria-label="Filter disks">
+      <button class="pill-btn pill-btn--active" type="button" data-filter="all">All Disks</button>
+      <button class="pill-btn" type="button" data-filter="system">System</button>
+      <button class="pill-btn" type="button" data-filter="logs">Field Logs</button>
+      <button class="pill-btn" type="button" data-filter="boot">Boot</button>
+      <button class="pill-btn" type="button" data-filter="diag">Diagnostics</button>
+    </div>
+
+    <section class="catalogue-grid" aria-label="Disk catalogue">
+      <a class="disk-card" href="/disks/sector-04" data-cat="system">
+        <div class="disk-cover">
+          <span class="disk-cover__code">DRIVE A: // 01</span>
+          <svg viewBox="0 0 80 80" fill="none" stroke="#ffcf7b" stroke-width="2">
+            <rect x="10" y="10" width="60" height="60" rx="4"/>
+            <rect x="22" y="10" width="36" height="22" fill="rgba(255,207,123,0.12)"/>
+            <circle cx="40" cy="50" r="10" stroke="#9dff7a"/>
+          </svg>
+        </div>
+        <span class="disk-card__tag">System</span>
+        <h2 class="disk-card__title">Sector 04 Kernel</h2>
+        <div class="disk-card__meta">
+          <span>360 KB</span>
+          <span>LOAD &rarr;</span>
+        </div>
+      </a>
+
+      <a class="disk-card" href="/disks/solaris-crt" data-cat="boot">
+        <div class="disk-cover">
+          <span class="disk-cover__code">DRIVE A: // 02</span>
+          <svg viewBox="0 0 80 80" fill="none" stroke="#ffcf7b" stroke-width="2">
+            <rect x="12" y="14" width="56" height="42" rx="3"/>
+            <rect x="20" y="22" width="40" height="26" stroke="#9dff7a"/>
+            <line x1="26" y1="64" x2="54" y2="64"/>
+          </svg>
+        </div>
+        <span class="disk-card__tag">Boot</span>
+        <h2 class="disk-card__title">Solaris CRT Image</h2>
+        <div class="disk-card__meta">
+          <span>640 KB</span>
+          <span>LOAD &rarr;</span>
+        </div>
+      </a>
+
+      <a class="disk-card" href="/disks/night-shift" data-cat="logs">
+        <div class="disk-cover">
+          <span class="disk-cover__code">DRIVE B: // 03</span>
+          <svg viewBox="0 0 80 80" fill="none" stroke="#ffcf7b" stroke-width="2">
+            <rect x="16" y="12" width="48" height="56" rx="2"/>
+            <line x1="24" y1="26" x2="56" y2="26" stroke="#9dff7a"/>
+            <line x1="24" y1="36" x2="50" y2="36"/>
+            <line x1="24" y1="46" x2="44" y2="46"/>
+          </svg>
+        </div>
+        <span class="disk-card__tag">Field Logs</span>
+        <h2 class="disk-card__title">Night Shift Tape</h2>
+        <div class="disk-card__meta">
+          <span>1.2 MB</span>
+          <span>LOAD &rarr;</span>
+        </div>
+      </a>
+
+      <a class="disk-card" href="/disks/core-dump" data-cat="diag">
+        <div class="disk-cover">
+          <span class="disk-cover__code">DRIVE B: // 04</span>
+          <svg viewBox="0 0 80 80" fill="none" stroke="#ffcf7b" stroke-width="2">
+            <polygon points="40,12 68,40 40,68 12,40"/>
+            <circle cx="40" cy="40" r="10" stroke="#9dff7a"/>
+          </svg>
+        </div>
+        <span class="disk-card__tag">Diagnostics</span>
+        <h2 class="disk-card__title">Memory Dump 84</h2>
+        <div class="disk-card__meta">
+          <span>512 KB</span>
+          <span>LOAD &rarr;</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    AMBER-OS Disk Catalogue
+  </footer>
+
+  <script src="/js/home-pointer.js" defer></script>
+</body>
+</html>
