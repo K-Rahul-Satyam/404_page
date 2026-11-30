@@ -74,3 +74,9 @@ curl -I http://127.0.0.1:4040/deep/missing/route
   - **Three.js (`v0.170.0`)** — MIT License ([threejs.org](https://threejs.org/))
   - **Google Fonts (`VT323`, `IBM Plex Mono`)** — SIL Open Font License
   - **All 3D textures, SVG favicon, and WebAudio sound effects** — 100% procedurally generated in code for this sprint.
+
+---
+
+## Contributors
+- **[@K-Rahul-Satyam](https://github.com/K-Rahul-Satyam)**
+- **[@lohithakodani](https://github.com/lohithakodani)**
