@@ -1,66 +1,76 @@
-# AMBER-OS — Cinematic 3D 404 Experience
+# AMBER-OS — Insert Disk 404
 
-Built for the **haX.baby 404 Hackathon (Transmission #002)** under **World 04-C: Old Computer ("Insert Disk 404")**.
+> Built for the **haX.baby 404 Hackathon (Transmission #002)** · **World 04-C: Old Computer ("Insert Disk 404")**
 
-When a visitor hits any missing URL, a floating 1984 vintage CRT computer boots up, malfunctions, physically shatters into 3D debris, and pulls the visitor into a corrupted digital battlefield to face **NULL.exe** before escaping through an emerald portal back home.
+## Live Links
+- **Public Live Site URL (`200 OK`):** `https://your-deployed-url.vercel.app/` *(update after Vercel import)*
+- **Verified HTTP 404 Broken URL (Single):** `https://your-deployed-url.vercel.app/disks/sector-04`
+- **Verified HTTP 404 Broken URL (Nested):** `https://your-deployed-url.vercel.app/deep/missing/route`
+- **Public Repository:** https://github.com/K-Rahul-Satyam/404_page
 
 ---
 
-## Routes & URLs
+## Short Project Story
+- **Chosen World:** **File 04-C — Old Computer ("Insert Disk 404")**, styled in 1984 amber-phosphor (`#ffcf7b`) and CRT charcoal (`#1a1a16`) with `VT323` and `IBM Plex Mono` typography.
+- **What the Lost Destination Represents:** On the `AMBER-OS` Disk Catalogue (`/`), clicking any missing disk or visiting an unwritten URL triggers a hardware-level `404` boot failure inside a floating 1984 CRT workstation. The terminal boots, malfunctions, physically shatters in slow motion, and pulls the visitor into a corrupted digital ruins battlefield to confront **NULL.exe** before escaping through an emerald portal back to `/`.
+- **How Our Team Built It:** Built as a team of 2 during the 24-hour sprint using a zero-bundler **HTML / CSS / Vanilla ES Modules + Three.js** architecture, procedural HTML5 Canvas textures, and a custom WebAudio synthesizer.
 
-| Route | Status | Description |
+---
+
+## Tech Stack & 404 Routing Setup
+- **Stack:** Vanilla HTML5, CSS3, JavaScript (ES Modules), [Three.js](https://threejs.org/) (`v0.170.0`), procedural WebAudio API, and a zero-dependency Node.js static server (`server.js`) for local testing.
+- **How Real HTTP 404 Routing Works:**
+  1. `vercel.json` sets `"cleanUrls": true` and `"trailingSlash": false`, serving `/`, `/archive`, and `/about` with **`HTTP 200`**.
+  2. Any unmatched single-segment (`/disks/sector-04`) or nested (`/deep/missing/route`) path automatically serves root `404.html` with **`HTTP 404`** (never `200` or `302`).
+  3. All styles, scripts, and links inside `404.html` use **root-relative paths** (`/css/404-3d.css`, `/js/main.js`, `/favicon.svg`, `/`) so nested missing URLs load assets cleanly with `HTTP 200`.
+
+---
+
+## Routes & Hidden Discovery
+
+| Route | HTTP Status | Purpose |
 | :--- | :---: | :--- |
-| `/` | `200 OK` | Retro Old Computer Disk Catalogue (with category filters & search) |
-| `/archive` | `200 OK` | Recovered 1984 field logs |
-| `/about` | `200 OK` | Project overview |
-| `/disks/sector-04` (or any missing path) | `404 Not Found` | Real HTTP 404 cinematic 3D CRT destruction & mini boss fight |
-| `/deep/missing/route` | `404 Not Found` | Nested missing route verification (loads all root-relative assets cleanly) |
+| `/` | `200` | Old Computer Disk Catalogue with live category filters & search |
+| `/archive` | `200` | Recovered 1984 field logs |
+| `/about` | `200` | About AMBER-OS |
+| `/disks/sector-04` | `404` | Missing disk route → triggers 3D CRT destruction & `NULL.exe` boss fight |
+| `/deep/missing/route` | `404` | Nested missing route verification |
+
+### Hidden Discovery (`DISK_84.IMG`)
+Inside the 3D corrupted battlefield, a **hidden golden 5.25" floppy disk (`DISK_84.IMG`)** floats near the left perimeter of the arena. Walk near it or click directly on it to trigger a golden particle burst, spin-up animation, and reveal the secret message:
+> *"TRACK 00 SURVIVED. THE ARCHIVE REMEMBERS EVERYONE WHO GOT LOST HERE."*
 
 ---
 
-## Hidden Discovery
-
-Inside the 3D corrupted battlefield, a **hidden golden 5.25" floppy disk (`DISK_84.IMG`)** floats near the left perimeter of the arena.
-- **How to find it:** Walk near it or click directly on it during the fight.
-- **Reward:** Triggers a golden particle burst, spin-up animation, and reveals the secret message:
-  > *"TRACK 00 SURVIVED. THE ARCHIVE REMEMBERS EVERYONE WHO GOT LOST HERE."*
-
----
-
-## Controls
-
-- **Desktop:** `WASD` / `Arrow Keys` Move · `Space` or `Click` Fire Plasma Pulse · `Shift` Dodge · `Esc` Pause · `M` Toggle Sound
+## Controls & Accessibility
+- **Desktop:** `WASD` / `Arrow Keys` Move · `Space` or `Click` Fire Plasma Pulse · `Shift` Dodge · `Esc` Pause · `M` / `[ SOUND: ON/OFF ]` Toggle Audio
 - **Mobile:** On-screen virtual joystick + `PULSE` and `DODGE` touch buttons
-- **Escape Anytime:** `[ HOME ]`, `[ SKIP INTRO ]`, and `[ SKIP GAME ]` are always accessible.
+- **Always Escapable:** `[ HOME ]`, `[ SKIP INTRO ]`, and `[ SKIP GAME ]` are permanently accessible, and `prefers-reduced-motion` / WebGL-unavailable devices receive a clean safe-mode 404 screen.
 
 ---
 
-## Run Locally (True HTTP 404)
+## Run Locally & Verify HTTP 404
 
 ```bash
+git clone https://github.com/K-Rahul-Satyam/404_page.git
+cd 404_page
 node server.js
 ```
 
-Open `http://127.0.0.1:4040/` or verify real HTTP 404 headers:
+Open `http://127.0.0.1:4040/` in your browser, or verify real HTTP status codes in a terminal:
 
 ```bash
+curl -I http://127.0.0.1:4040/
 curl -I http://127.0.0.1:4040/disks/sector-04
 curl -I http://127.0.0.1:4040/deep/missing/route
 ```
 
 ---
 
-## Fast Deploy
-
-Configured with `vercel.json` (`cleanUrls: true`) and root `404.html`:
-- **Vercel:** `npx vercel --prod` (or import the GitHub repo at [vercel.com/new](https://vercel.com/new))
-- **Netlify / Cloudflare Pages:** Connect the GitHub repo with build command *none* and publish directory `.`
-
----
-
-## Credits & AI Disclosure
-
-- **3D Engine:** [Three.js](https://threejs.org/) (`v0.170.0` via ES module importmap)
-- **Fonts:** `VT323` and `IBM Plex Mono` via Google Fonts
-- **Audio & Textures:** 100% procedural WebAudio synthesizer and HTML5 Canvas textures (zero external audio/image packs)
-- **AI Assistance:** Built with Antigravity (Gemini) for 3D scene architecture, WebAudio synthesis, responsive UI, and HTTP 404 verification.
+## Honest AI Disclosure & Asset Credits
+- **AI Tools Used:**
+  - **Antigravity (Gemini):** Used for architecture planning, Three.js scene/destruction/boss-fight implementation, procedural WebAudio sound design, responsive CSS polish, README drafting, and HTTP 404 verification.
+- **Open-Source & Asset Credits:**
+  - **Three.js (`v0.170.0`)** — MIT License ([threejs.org](https://threejs.org/))
+  - **Google Fonts (`VT323`, `IBM Plex Mono`)** — SIL Open Font License
+  - **All 3D textures, SVG favicon, and WebAudio sound effects** — 100% procedurally generated in code for this sprint.
