@@ -3,9 +3,9 @@
 > Built for the **haX.baby 404 Hackathon (Transmission #002)** · **World 04-C: Old Computer ("Insert Disk 404")**
 
 ## Live Links
-- **Public Live Site URL (`200 OK`):** `https://your-deployed-url.vercel.app/` *(update after Vercel import)*
-- **Verified HTTP 404 Broken URL (Single):** `https://your-deployed-url.vercel.app/disks/sector-04`
-- **Verified HTTP 404 Broken URL (Nested):** `https://your-deployed-url.vercel.app/deep/missing/route`
+- **Public Live Site URL (`200 OK`):** https://404page-snowy.vercel.app/
+- **Verified HTTP 404 Broken URL (Single):** https://404page-snowy.vercel.app/disks/sector-04
+- **Verified HTTP 404 Broken URL (Nested):** https://404page-snowy.vercel.app/deep/missing/route
 - **Public Repository:** https://github.com/K-Rahul-Satyam/404_page
 
 ---
